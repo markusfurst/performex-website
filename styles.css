@@ -292,7 +292,7 @@ ul { list-style: none; }
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 820px;
+  max-width: 1080px; /* wide enough for the headline at its largest size */
   margin: 0 auto;
   padding: clamp(56px, 9vh, 120px) 40px clamp(60px, 9.5vh, 140px) 40px;
   text-align: center;
@@ -345,6 +345,7 @@ ul { list-style: none; }
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
+  white-space: nowrap; /* letters are separate spans, so a period could wrap alone */
   color: var(--white);
   margin-bottom: clamp(13px, 2.4vh, 28px);
 }
@@ -1196,7 +1197,7 @@ blockquote {
   .hero-content { padding: 100px 20px 110px; }
   .hero-eyebrow { margin-bottom: 32px; }
   .hero-sub { font-size: 16px; margin: 0 auto 44px; }
-  .hero-headline { font-size: clamp(30px, 10vw, 52px); margin-bottom: 28px; }
+  .hero-headline { font-size: clamp(24px, 9.6vw, 52px); margin-bottom: 28px; }
   .hero-image-wrap { width: 100%; opacity: 1; }
   .hero-image-overlay {
     background:
