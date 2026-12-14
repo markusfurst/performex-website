@@ -194,6 +194,46 @@ fadeEls.forEach(el => observer.observe(el));
   update(); // initial render
 })();
 
+// ─── TESTIMONIALS: endless loop without duplicate cards ───
+// Once a card has fully left on the left side, it moves to the back of the
+// line, so the first testimonial follows the last one.
+(function initTestimonials() {
+  const marquee = document.querySelector('.testimonials-marquee');
+  const track   = document.querySelector('.testimonials-track');
+  if (!marquee || !track || track.children.length < 2) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const CARD_MS = 7500; // time for the row to move along by one card
+  let offset = 0;
+  let last   = null;
+  let paused = false;
+
+  // Pause for mouse hover only, so a tap on a phone doesn't leave it stuck
+  marquee.addEventListener('pointerenter', (e) => { paused = e.pointerType === 'mouse'; });
+  marquee.addEventListener('pointerleave', () => { paused = false; });
+
+  function tick(now) {
+    const dt = last === null ? 0 : Math.min(now - last, 100);
+    last = now;
+
+    if (reducedMotion.matches) {
+      offset = 0;
+      track.style.transform = '';
+    } else if (!paused) {
+      // Distance from one card to the next (card width + gap)
+      const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+      offset += (step * dt) / CARD_MS;
+      if (step > 0 && offset >= step) {
+        offset -= step;
+        track.appendChild(track.firstElementChild);
+      }
+      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
 // ─── STATS: count-up animation ────────────────────────────
 (function initCountUp() {
   const statEls = document.querySelectorAll('.stat-number');
