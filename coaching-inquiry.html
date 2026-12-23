@@ -346,7 +346,10 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzc8N4WgtHbsHfIIILe
        GOOGLE ADS CONVERSION - fires on the thank-you state.
        Uses the "Submit lead form" conversion action from the main site.
        ───────────────────────────────────────────────────────── */
-    if(typeof gtag === 'function'){
+    // Only adults training for triathlon count as a conversion. Every lead is still logged.
+    const age = Number(form.querySelector('[name="age"]').value);
+    const sport = form.querySelector('input[name="training_for"]:checked')?.value || '';
+    if(age >= 18 && /ironman|triathlon/i.test(sport) && typeof gtag === 'function'){
       gtag('event', 'conversion', {
         'send_to': 'AW-18036804143/L1smCMTl380cEK-Uz5hD',
         'value': 1.0,
@@ -368,7 +371,11 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzc8N4WgtHbsHfIIILe
 
     const data = new URLSearchParams();
     new FormData(form).forEach(function(v,k){ data.append(k, v); });
-    data.append('page_url', window.location.href);
+    // Save the Google Ads click ID (kept by the Google tag in the _gcl_aw cookie) with the lead
+    const pageUrl = new URL(window.location.href);
+    const clickId = (document.cookie.match(/_gcl_aw=GCL[.][0-9]+[.]([^;]+)/) || [])[1];
+    if(clickId && !pageUrl.searchParams.has('gclid')){ pageUrl.searchParams.set('gclid', clickId); }
+    data.append('page_url', pageUrl.href);
 
     // Apps Script /exec redirects on POST, which the browser blocks JS from
     // reading (CORS). We send with mode:'no-cors' so the request still reaches
