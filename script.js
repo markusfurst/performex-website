@@ -203,6 +203,7 @@ fadeEls.forEach(el => observer.observe(el));
   if (!marquee || !track || track.children.length < 2) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = window.matchMedia('(max-width: 809px)'); // phones swipe instead
   const CARD_MS = 7500; // time for the row to move along by one card
   let offset = 0;
   let last   = null;
@@ -216,7 +217,7 @@ fadeEls.forEach(el => observer.observe(el));
     const dt = last === null ? 0 : Math.min(now - last, 100);
     last = now;
 
-    if (reducedMotion.matches) {
+    if (reducedMotion.matches || phone.matches) {
       offset = 0;
       track.style.transform = '';
     } else if (!paused) {
@@ -291,6 +292,9 @@ fadeEls.forEach(el => observer.observe(el));
   const headline = document.querySelector('.hero-headline');
   if (!headline) return;
 
+  // Give screen readers and AI agents the whole sentence, not single letters
+  headline.setAttribute('aria-label', headline.textContent.replace(/\s+/g, ' ').trim());
+
   let charIndex = 0;
   const BASE_DELAY = 150; // ms - start shortly after eyebrow
   const PER_CHAR   = 14;  // ms between each letter
@@ -322,5 +326,6 @@ fadeEls.forEach(el => observer.observe(el));
     }
     // BR nodes: leave as-is
   });
+  Array.from(headline.children).forEach(el => el.setAttribute('aria-hidden', 'true'));
 })();
 
