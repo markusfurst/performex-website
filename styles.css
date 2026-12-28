@@ -695,6 +695,9 @@ ul { list-style: none; }
   will-change: opacity, transform;
 }
 
+/* In-text photo, shown on phones only */
+.about-mobile-img { display: none; }
+
 /* First image starts visible */
 .about-slide-image[data-slide="0"] {
   opacity: 1;
@@ -1349,6 +1352,19 @@ blockquote {
   }
 
   .about-slide-text:last-of-type { border-bottom: none; }
+
+  /* Full-width photo above the Coaching text */
+  .about-slide-text[data-slide="1"] { padding-top: 0; }
+  .about-mobile-img {
+    display: block;
+    width: calc(100% + 40px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 35%;
+    margin: 0 -20px 40px;
+  }
 
   .about-slide-cta {
     position: static !important;
