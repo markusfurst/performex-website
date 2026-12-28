@@ -770,8 +770,9 @@ ul { list-style: none; }
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  list-style: none;
 }
 
 .feature-card {
@@ -788,8 +789,12 @@ ul { list-style: none; }
   transform: translateY(-4px);
 }
 
-.feature-icon {
-  font-size: 28px;
+.feature-step {
+  font-family: var(--font-main);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold);
   margin-bottom: 20px;
 }
 
@@ -1263,7 +1268,6 @@ blockquote {
 
   .hero-image-wrap { width: 100%; opacity: 1; }
 
-  .features-grid  { grid-template-columns: repeat(2, 1fr); }
   .plan-row       { gap: 48px; }
 
   .about-slide-text { padding: 60px 48px; }
