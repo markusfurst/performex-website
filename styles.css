@@ -1357,8 +1357,9 @@ blockquote {
 
   .about-slide-text:last-of-type { border-bottom: none; }
 
-  /* Full-width photo above the Coaching text */
-  .about-slide-text[data-slide="1"] { padding-top: 0; }
+  /* Full-width photos above the Coaching and Philosophy text */
+  .about-slide-text[data-slide="1"],
+  .about-slide-text[data-slide="2"] { padding-top: 0; }
   .about-mobile-img {
     display: block;
     width: calc(100% + 40px);
@@ -1369,6 +1370,7 @@ blockquote {
     object-position: center 35%;
     margin: 0 -20px 40px;
   }
+  .about-slide-text[data-slide="2"] .about-mobile-img { object-position: center top; }
 
   .about-slide-cta {
     position: static !important;
