@@ -1254,6 +1254,66 @@ blockquote {
   transform: translateY(0);
 }
 
+/* ─── HERO VIDEO ─────────────────────────────────────────── */
+.hero .hero-content-video { max-width: 1000px; padding: 84px 40px 40px; }
+.hero-content-video .hero-headline { font-size: clamp(36px, 6vh, 56px); margin-bottom: 22px; }
+.hero-content-video .hero-sub { display: none; }
+/* Keeps the video's shadow behind the text and button */
+.hero-content-video .hero-sub,
+.hero-content-video .hero-actions { position: relative; z-index: 1; }
+.hero:has(.hero-content-video) .hero-image { opacity: 0.35; }
+
+.hero-video {
+  position: relative;
+  /* shrinks on short screens so the button stays in view */
+  width: min(100%, 850px, max(480px, calc((100vh - 330px) * 16 / 9)));
+  aspect-ratio: 16 / 9;
+  margin: 0 auto 26px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--black);
+  border: 1px solid rgba(245, 182, 20, 0.45);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(245, 182, 20, 0.1);
+}
+.hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Covers the whole video, so a tap anywhere turns the sound on */
+.hero-video-btn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hero-video-btn[hidden] { display: none; }
+.hero-video-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  transition: background 0.2s var(--ease-out);
+}
+.hero-video-btn:hover .hero-video-pill { background: var(--gold-dark); }
+.hero-video-btn:focus-visible { outline: none; }
+.hero-video-btn:focus-visible .hero-video-pill { outline: 3px solid var(--white); outline-offset: 3px; }
+.hero-video .icon-sound { display: none; }
+.hero-video.is-muted .icon-sound { display: block; }
+.hero-video.is-muted .icon-play { display: none; }
+
+.btn-hero-solid { gap: 12px; padding: 17px 32px; border-radius: 999px; font-size: 16px; font-weight: 800; }
+
 /* ─── RESPONSIVE ─────────────────────────────────────────── */
 
 /* Tablet: 810–1199px */
@@ -1429,4 +1489,13 @@ blockquote {
 
   /* Section headers */
   .section-header { margin-bottom: 40px; }
+}
+
+/* Hero video on phones */
+@media (max-width: 809px) {
+  .hero .hero-content-video { padding: 104px 16px 110px; }
+  .hero-content-video .hero-headline { font-size: clamp(24px, 9.4vw, 52px); }
+  .hero-content-video .hero-sub { display: block; margin-bottom: 26px; }
+  .hero-video { width: 100%; border-radius: 14px; }
+  .hero-video-pill { padding: 10px 16px; font-size: 14px; }
 }

@@ -329,3 +329,72 @@ fadeEls.forEach(el => observer.observe(el));
   Array.from(headline.children).forEach(el => el.setAttribute('aria-hidden', 'true'));
 })();
 
+// ─── HERO VIDEO: starts muted by itself, button turns the sound on ───
+(function initHeroVideo() {
+  const box = document.getElementById('heroVideo');
+  if (!box) return;
+  const video = box.querySelector('video');
+  const btn   = box.querySelector('.hero-video-btn');
+  const label = box.querySelector('.hero-video-label');
+  const START_DELAY = 1000; // ms after the page has loaded
+  let soundOn = false;
+
+  function load() {
+    if (video.getAttribute('src')) return;
+    const phone = window.matchMedia('(max-width: 809px)').matches;
+    video.src = phone ? video.dataset.srcMobile : video.dataset.src;
+  }
+
+  function showButton(text, isMuted) {
+    label.textContent = text;
+    box.classList.toggle('is-muted', isMuted);
+    btn.hidden = false;
+  }
+
+  // Browsers only allow videos to start by themselves without sound
+  function autoStart() {
+    if (soundOn) return;
+    video.muted = true;
+    video.loop = true;
+    video.play()
+      .then(() => { if (!soundOn) showButton('Turn on sound', true); })
+      .catch(() => { if (!soundOn) showButton('Play video', false); });
+  }
+
+  // A tap restarts from the beginning, with sound
+  btn.addEventListener('click', () => {
+    soundOn = true;
+    load();
+    video.loop = false;
+    video.muted = false;
+    video.volume = 1;
+    if (video.currentTime > 0) video.currentTime = 0;
+    video.controls = true;
+    btn.hidden = true;
+    video.focus({ preventScroll: true });
+    video.play().catch(() => showButton('Play video', false));
+  });
+
+  video.addEventListener('ended', () => {
+    video.controls = false;
+    showButton('Watch again', false);
+  });
+
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const reduced  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (saveData || reduced) return; // keeps the "Play video" button
+
+  function begin() {
+    load();
+    video.preload = 'auto';
+    setTimeout(() => {
+      // Only plays silently while it is on screen
+      new IntersectionObserver(([entry]) => {
+        if (soundOn) return;
+        if (entry.isIntersecting) autoStart(); else video.pause();
+      }, { threshold: 0.25 }).observe(box);
+    }, START_DELAY);
+  }
+  if (document.readyState === 'complete') begin();
+  else window.addEventListener('load', begin, { once: true });
+})();
