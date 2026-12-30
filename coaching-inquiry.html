@@ -147,6 +147,12 @@ input[type="number"]{-moz-appearance:textfield;}
 .thanks h2{font-family:var(--font-main);font-weight:800;letter-spacing:-.02em;font-size:clamp(24px,6vw,30px);margin-bottom:14px;}
 .thanks p{color:var(--muted);font-size:15.5px;line-height:1.65;max-width:38ch;margin:0 auto 14px;}
 .thanks p b{color:var(--text);font-weight:600;}
+.spam-note{text-align:left;background:var(--gold-soft);border:2px solid var(--gold);border-radius:var(--radius);padding:20px 18px;margin:22px 0 20px;}
+.spam-note h3{font-family:var(--font-main);font-weight:800;letter-spacing:-.02em;font-size:21px;line-height:1.2;color:var(--gold);margin-bottom:8px;}
+.thanks .spam-note p{max-width:none;margin:0 0 14px;color:var(--text);font-size:15.5px;line-height:1.55;}
+.spam-note ol{list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:12px;}
+.spam-note li{counter-increment:step;position:relative;padding-left:38px;min-height:26px;font-size:15.5px;line-height:1.5;color:var(--text);}
+.spam-note li::before{content:counter(step);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#000;font-family:var(--font-main);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;}
 .thanks .home{display:inline-block;margin-top:12px;font-family:var(--font-main);font-weight:700;font-size:14px;color:var(--gold);}
 
 .foot{margin-top:26px;text-align:center;color:var(--muted-2);font-size:11.5px;line-height:1.7;}
@@ -272,8 +278,16 @@ input[type="number"]{-moz-appearance:textfield;}
       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
     </div>
     <h2 id="thanksTitle">Thank you!</h2>
-    <p>I've got your inquiry and a confirmation is on its way to your inbox. I'll personally review your goals and <b>reach out within 12 hours</b>.</p>
-    <p style="font-size:14px;color:var(--muted-2)">In the meantime, keep an eye on your email (and check spam just in case).</p>
+    <p>I've got your inquiry. I'll personally review your goals and <b>email you within 12 hours</b>.</p>
+    <div class="spam-note">
+      <h3>Check your spam folder now</h3>
+      <p>I just sent you a confirmation email, but it can land in spam.</p>
+      <ol>
+        <li>Look for an email from <b>Performex</b> in your inbox and your <b>spam or junk folder</b>.</li>
+        <li>If it's in spam, open it and tap <b>Not spam</b>.</li>
+        <li><b>Reply "Got it"</b> so my next email reaches your inbox.</li>
+      </ol>
+    </div>
     <a class="home" href="/">← Back to Performex</a>
   </div>
 
