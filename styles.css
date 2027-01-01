@@ -1256,6 +1256,7 @@ blockquote {
 
 /* ─── HERO VIDEO ─────────────────────────────────────────── */
 .hero .hero-content-video { max-width: 1000px; padding: 84px 40px 40px; }
+.hero-content-video .hero-eyebrow { margin-bottom: 16px; }
 .hero-content-video .hero-headline { font-size: clamp(36px, 6vh, 56px); margin-bottom: 22px; }
 .hero-content-video .hero-sub { display: none; }
 /* Keeps the video's shadow behind the text and button */
@@ -1266,7 +1267,7 @@ blockquote {
 .hero-video {
   position: relative;
   /* shrinks on short screens so the button stays in view */
-  width: min(100%, 850px, max(480px, calc((100vh - 330px) * 16 / 9)));
+  width: min(100%, 850px, max(480px, calc((100vh - 386px) * 16 / 9)));
   aspect-ratio: 16 / 9;
   margin: 0 auto 26px;
   border-radius: 18px;
